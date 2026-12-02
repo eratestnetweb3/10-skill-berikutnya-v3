@@ -1,0 +1,21 @@
+name: dry_run_video_plan_before_render
+title: Dry-Run a Video Plan Before Rendering
+description: Simulate a locked video plan beat by beat before any render and hold the render when a critical violation appears.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-a3f9a072-793b-dc27-61f3-ab2a0d478d63
+  - assistant-msg-d80505c9-738e-2128-34eb-449a6414c755
+  - assistant-msg-bdc723fe-a5f7-4af4-85bb-2948d1a07881
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, every render is preceded by a dry-run report that records a by-eye audit of each reference image against the background sheet and the forbidden props list, and no render reproduces a forbidden prop that was visible in its reference image
+    window_days: 30
+  needs_review: false
+  rationale: 'The v5 dry-run closed all 7 v4 violations and passed at plan level, yet both v5 render attempts failed QC 6 of 6. The attempt 2 report found the root cause in the bathroom reference R7 itself: it contained a toothbrush shelf in cups, a big blue pump bottle on the right wall, and toothbrush motifs on the tiles, while the background sheet called it clean and the assistant had described it as clean before render. Both attempts reproduced those forbidden props because the generator copied the reference, and a negative prompt could not remove items present in the image. I read the current dry_run_video_plan_before_render SKILL.md and verify_rendered_video_before_delivery SKILL.md: the dry-run requires a locked background sheet but never requires inspecting the reference image itself, and the verify skill inspects rendered frames only. The update adds the missing by-eye reference audit and HOLD gate to the dry-run skill, where it belongs before any render budget is spent.'
+  review_after: 2026-12-29T16:16:52.903697+00:00
+  reviewed_at: 2026-11-29T16:16:52.903697+00:00
+  run_id: sirun_176e7b4322f14d28bf56d5ef33b95673

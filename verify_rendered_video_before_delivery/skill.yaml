@@ -1,0 +1,24 @@
+name: verify_rendered_video_before_delivery
+title: Verify Rendered Video Before Delivery
+description: Verify a rendered video or assembled clip against its script and technical targets and hold delivery until every blocking check passes.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-376f4e42
+  - assistant-msg-58c07069
+  - assistant-msg-abdcb1bd
+  - assistant-msg-e71c4575
+  - assistant-msg-b61f4621
+  - assistant-msg-59b7407f
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, no rendered video is delivered as finished with a disclosed blocking verification failure, and each delivery carries measured duration, resolution, frame rate and loudness plus frame and listening checks
+    window_days: 30
+  needs_review: false
+  rationale: The evidence shows finished videos delivered while verification had failed or was incomplete. The Episode 1 30 second assembly was delivered with a disclosed RED finding that towel drying was missing because the assembly used the first 5 seconds of a 10 second source clip, scrub steps were not shown as separate motions, music was reused from another project and lip sync was only estimated. The Muse AI 35 second video was delivered with known defects including a flat blue smartphone block, partly obscured text and a document frame visible only at the end, plus narration not listened to by a human. An earlier video passed only 9 of 18 frame checks and audio started at 0 to 1.7 seconds instead of 2.0 seconds. Existing user skills say to check before sending in general terms but contain no blocking rule, no measured file check and no requirement to listen to the full audio or to use the part of a source clip that holds the scripted action. This new managed skill adds that concrete gate so a failed check holds delivery instead of being disclosed alongside a finished file.
+  review_after: 2026-12-27T08:29:10.641372+00:00
+  reviewed_at: 2026-11-27T08:29:10.641372+00:00
+  run_id: sirun_145708f9d5e94a8ea1cd4fecab7c0cb8
